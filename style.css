@@ -153,6 +153,34 @@ li:hover {
   overflow: hidden;
 }
 
+#quick-insights-card {
+  gap: 6px;
+}
+
+#quick-insights-card .insight-header h3,
+#quick-insights-card .insight-details p,
+#quick-insights-card .insight-details h4 {
+  margin: 0;
+}
+
+#quick-insights-card .insight-item {
+  flex: 0 0 44px;
+  height: 44px;
+  margin: 0;
+}
+
+#quick-insights-card .insight-details {
+  height: auto;
+  min-width: 0;
+}
+
+#quick-insights-card .insight-details h4 {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .overview-header {
   display: flex;
   align-items: center;
