@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>expense</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    
+    <div class="logo">
+      <div class = "logo-icon">F</div>
+      <h2>FinTrack<span class = "logo-dot">.</span></h2>
+    </div>
+
+    <nav class="nav">
+      <p class="nav-item">WORKSPACE</p>
+      <ul>
+        <li><a>
+          <span class="nav-icon">▦</span>
+          Dashboard</a></li>
+        <li><a>
+          <span class="nav-icon">↕</span>
+          Transaction</a></li>
+      </ul>
+    </nav>
+
+    <div class="theme-toggle-row">
+      <span id="theme-toggle-label">Dark mode</span>
+      <label class="theme-switch">
+        <input id="theme-toggle" type="checkbox" aria-labelledby="theme-toggle-label">
+        <span class="theme-slider"></span>
+      </label>
+    </div>
+  </aside>
+
+    <main class="main-content">
+      
+      <div class="modal" id="transaction-form">
+        <div class="modal-content">
+          <h2 class="insight-main-txt">Add Transaction</h2>
+          <form id="form">
+            <input type="text" id="title" placeholder="Transaction title" required>
+            <input type="number" placeholder="Amount" id="amount" required min="0.01" step="0.01">
+            <select id="type" required>
+              <option value="">Select type</option>
+              <option value="Income">Income</option>
+              <option value="Expense">Expense</option>
+            </select>
+            <select id="category" required>
+              <option value="">Select category</option>
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Salary">Salary</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="date" id="date" required>
+            <button type="button" id="closeModal">Cancel</button>
+            <button type="submit">Done</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="top-content">
+        <div class="top-content-left">
+          <div class="date" id="current-date"></div>
+          <h1 id="dashboard-title">Your Dashboard</h1>
+          <p id="dashboard-description">Here’s what’s happening with your money.</p>
+        </div>
+        <div>
+          <button class="add-transaction-btn" id="addbtn">+ Add Transaction</button>
+        </div>
+      </div>
+
+      <div class="section-1">
+        <div class="card top-card" id="balance-card">
+          <div class="top-sec">
+            <h4>Total Balance</h4>
+            <div class="logo-top">◈</div>
+          </div>
+          <div class="main-sec">
+            <h3 class="amount amt-inc" id="total-bal">₹0.00</h3>
+            <h5 class="sub-text-sec">Income minus expenses</h5>
+          </div>
+        </div>
+        <div class="card top-card" id="income-card">
+          <div class="top-sec">
+            <h4>Income</h4>
+            <div class="logo-top">↗</div>
+          </div>
+          <div class="main-sec">
+            <h3 class="amount amt-inc" id="income">₹0.00</h3>
+            <h5 class="sub-text-sec">All recorded income</h5>
+          </div>
+        </div>
+        <div class="card top-card" id="expenses-card">
+          <div class="top-sec">
+            <h4>Expenses</h4>
+            <div class="logo-top">↘</div>
+          </div>
+          <div class="main-sec">
+            <h3 class="amount amt-exp" id="expense">₹0.00</h3>
+            <h5 class="sub-text-sec">All recorded expenses</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-2">
+        <div class="card mid-card" id="spending-overview-card">
+          
+        </div>
+        <div class="card mid-card" id="quick-insights-card">
+          <div class="insight-header">
+            <h3 class="insight-sub-txt">AT A GLANCE</h3>
+            <h3 class="insight-main-txt">Quick Insights</h3>
+          </div>
+          <div class="insight-item">
+            <div class="logo-top">◈</div>
+            <div class="insight-details">
+              <p class="insight-sub-txt">Transaction recorded</p>
+              <h4 class="insight-main-txt" id="transactions-recorded">0</h4>
+            </div>
+          </div>
+          <div class="insight-item">
+            <div class="logo-top">◈</div>
+            <div class="insight-details">
+              <p class="insight-sub-txt">Largest expense</p>
+              <h4 class="insight-main-txt" id="largest-expense">0</h4>
+            </div>
+          </div>
+          <div class="insight-item">
+            <div class="logo-top">◈</div>
+            <div class="insight-details">
+              <p class="insight-sub-txt">Average expense</p>
+              <h4 class="insight-main-txt" id="average-expense">0</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-3">
+        <div class="card bottom-card" id="recent-transactions-card">
+
+          <!-- Header -->
+        <div class="transaction-header">
+          <div class="header-left">
+            <h3 class="insight-sub-txt">ACTIVITY</h3>
+            <h3 class="insight-main-txt">Recent Transactions</h3>
+          </div>
+          <div class="header-right">
+            <button class="reset-btn">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- Search and filters -->
+        <div class="transaction-filters">
+          <div class="search-box">
+            <input 
+              type="text" 
+              placeholder="Search transactions..."
+            >
+          </div>
+          <select class="filter-type">
+            <option value="all">All types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select> 
+          <select class="filter-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="highest">Highest amount</option>
+            <option value="lowest">Lowest amount</option>
+          </select>
+        </div>
+
+        <!-- Table -->
+        <div class="transaction-table">
+          <table>
+            <thead>
+              <th>TRANSACTION</th>
+              <th>CATEGORY</th>
+              <th>DATE</th>
+              <th>TYPE</th>
+              <th>AMOUNT</th>
+            </thead>
+            <tbody id="table-body">
+              
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-state">
+          <div class="tbody-container">
+              <div class="logo-top">↗</div>
+              <h3 class="insight-main-txt">No transactions found</h3>
+              <p class="insight-sub-txt">Add a transaction or adjust your search and filters.</p>
+              <button class="add-transaction-btn" id="addbtn2">Add your first transaction</button>
+          </div>
+        </div>
+        
+      </div>
+
+      <footer class="footer">
+          FinTrack • Your finances, made clearer.
+      </footer>
+
+    </main>
+    
+
+
+  <script src="script.js"></script>
+</body>
